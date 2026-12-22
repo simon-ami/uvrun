@@ -2,7 +2,7 @@
 name = "uvrun"
 version = "0.2.1"
 authors = [{name = "Simon Benedict"}]
-description = "Run Python scripts with inline metadata directly from URLs"
+description = "Unofficial helper for uv: run Python scripts from saved GitHub repositories by name"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

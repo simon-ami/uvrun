@@ -137,6 +137,12 @@ class Menu:
         return fragments
 
     def _script_lines(self):
+        if not self.config.config["repos"]:
+            return [
+                ("class:status", "uvrun is an unofficial helper for uv. It is not 'uv run'.\n"),
+                ("", "It runs scripts from GitHub repositories you save here.\n"),
+                ("class:muted", "Tab to add a repository. For local files, use 'uv run' instead."),
+            ]
         scripts = self.scripts
         if not scripts:
             text = "No matching scripts."
