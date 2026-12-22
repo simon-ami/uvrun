@@ -1,6 +1,6 @@
 [project]
 name = "uvrun"
-version = "0.2.0"
+version = "0.2.1"
 authors = [{name = "Simon Benedict"}]
 description = "Run Python scripts with inline metadata directly from URLs"
 readme = "README.md"
