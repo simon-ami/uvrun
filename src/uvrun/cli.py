@@ -46,13 +46,17 @@ def checked_uv() -> str:
     return executable
 
 
-@click.command(help="Run Python scripts with inline metadata directly from URLs")
+@click.command(
+    help="Run Python scripts with inline metadata directly from URLs",
+    # Options uvrun doesn't know belong to the script.
+    context_settings={"ignore_unknown_options": True},
+)
 @click.version_option()
 @click.option("--add", "-a", help="Add a GitHub repository URL containing Python scripts")
 @click.option("--list", "-l", "show_list_flag", is_flag=True, help="List all available scripts")
 @click.argument("script_and_args", nargs=-1, type=click.UNPROCESSED)
 @click.option(
-    "--uv-args", "-ua", help="Arguments to pass to uv run command, e.g. '--ua \"--python 3.11\"'"
+    "--uv-args", "-ua", help="Arguments to pass to uv run, e.g. '--uv-args \"--python 3.12\"'"
 )
 @click.option("--refresh", is_flag=True, help="Pass --refresh flag to uv run command")
 def cli(
@@ -111,10 +115,9 @@ def cli(
 def run_script(
     script_url: str, script_args: list[str], uv_args: str | None = None, refresh: bool = False
 ) -> None:
-    cmd = [checked_uv()]
+    cmd = [checked_uv(), "run"]
     if uv_args:
         cmd.extend(shlex.split(uv_args))
-    cmd.append("run")
     if refresh:
         cmd.append("--refresh")
     cmd.extend([script_url] + script_args)

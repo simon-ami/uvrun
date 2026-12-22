@@ -1,7 +1,7 @@
 [project]
 name = "uvrun"
 version = "0.2.0"
-authors = [{name = "Simon Benedict", email = "hi@sbenedict.dev"}]
+authors = [{name = "Simon Benedict"}]
 description = "Run Python scripts with inline metadata directly from URLs"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -23,6 +23,10 @@ dev = [
     "hatchling",
     "twine>=4.0.2",
 ]
+
+[project.urls]
+Repository = "https://github.com/simon-ami/uvrun"
+Issues = "https://github.com/simon-ami/uvrun/issues"
 
 [project.scripts]
 uvrun = "uvrun.cli:main"
