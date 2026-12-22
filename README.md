@@ -88,11 +88,26 @@ uvrun script_name arg1 arg2
 
 (Note: both script_name and script_name.py are valid)
 
-With specific Python version:
+Options that uvrun doesn't know go to the script. If the script has an option
+that uvrun also has (`--help`, `--version`, `--refresh`, `--list`/`-l`, `--add`/`-a`), put `--`
+before the script's arguments:
 
 ```bash
-uvrun script_name --uv-args "--refresh"
+uvrun script_name input -o output
+uvrun script_name -- --help
 ```
+
+With a specific Python version:
+
+```bash
+uvrun script_name --uv-args "--python 3.12"
+```
+
+## Only add repositories you trust
+
+uvrun always runs the current state of a repository's `main` branch. Versions are
+not pinned. Whoever can push to a saved repository can run code on your machine
+the next time you start one of its scripts.
 
 ## Script Metadata
 

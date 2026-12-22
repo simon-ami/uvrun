@@ -7,7 +7,14 @@ from uvrun.cli import cli
 
 
 class UVVersionTests(unittest.TestCase):
-    def invoke(self, output="uv 0.13.4", error=None, executable="/test/bin/uv", returncode=0):
+    def invoke(
+        self,
+        output="uv 0.13.4",
+        error=None,
+        executable="/test/bin/uv",
+        returncode=0,
+        args=("--refresh", "--uv-args", "--offline", "demo", "arg"),
+    ):
         with (
             patch("uvrun.cli.Config") as config,
             patch("uvrun.cli.shutil.which", return_value=executable),
@@ -18,7 +25,7 @@ class UVVersionTests(unittest.TestCase):
                 subprocess.CompletedProcess([], 0, stdout=output),
                 subprocess.CompletedProcess([], returncode),
             ]
-            result = CliRunner().invoke(cli, ["--refresh", "--uv-args", "--offline", "demo", "arg"])
+            result = CliRunner().invoke(cli, list(args))
             return result, run.call_args_list
 
     def test_supported_versions_run_checked_executable(self):
@@ -38,8 +45,8 @@ class UVVersionTests(unittest.TestCase):
                         call(
                             [
                                 "/test/bin/uv",
-                                "--offline",
                                 "run",
+                                "--offline",
                                 "--refresh",
                                 "https://example.com/script.py",
                                 "arg",
@@ -47,6 +54,24 @@ class UVVersionTests(unittest.TestCase):
                         ),
                     ],
                 )
+
+    def test_script_options_are_passed_through(self):
+        for args in (["demo", "in", "-o", "out"], ["demo", "--", "in", "-o", "out"]):
+            with self.subTest(args=args):
+                result, calls = self.invoke(args=args)
+                self.assertEqual(result.exit_code, 0, result.output)
+                self.assertEqual(
+                    calls[-1].args[0],
+                    ["/test/bin/uv", "run", "https://example.com/script.py", "in", "-o", "out"],
+                )
+
+    def test_double_dash_passes_options_uvrun_also_has(self):
+        result, calls = self.invoke(args=["demo", "--", "--help", "--refresh"])
+        self.assertEqual(result.exit_code, 0, result.output)
+        self.assertEqual(
+            calls[-1].args[0],
+            ["/test/bin/uv", "run", "https://example.com/script.py", "--help", "--refresh"],
+        )
 
     def test_script_failure_is_returned_to_the_caller(self):
         result, calls = self.invoke(returncode=7)
