@@ -41,6 +41,13 @@ class MenuTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(request.script.name, "beta.py")
         self.assertEqual(request.args, ["a file.wav", "--output", "new folder"])
 
+    async def test_first_start_explains_the_difference_to_uv_run(self):
+        menu, _ = await self.play("\x03")
+        self.assertNotIn("not 'uv run'", str(menu._script_lines()))
+        self.config.remove_repo(REPO)
+        menu, _ = await self.play("\x03")
+        self.assertIn("not 'uv run'", str(menu._script_lines()))
+
     async def test_filter_insert_and_run_without_arguments(self):
         _, request = await self.play("alpha\x1b[2~\r")
         self.assertEqual(request.script.name, "alpha.py")

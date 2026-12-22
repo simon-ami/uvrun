@@ -3,7 +3,9 @@
 [![PyPi Version](https://img.shields.io/pypi/v/uvrun.svg)](https://pypi.python.org/pypi/uvrun/)
 ![PyPI - Downloads](https://img.shields.io/pypi/dm/uvrun?style=flat)
 
-Run Python scripts with inline metadata directly from URLs. This simple tool integrates with [uv](https://github.com/astral-sh/uv) to provide a seamless experience for running Python scripts from GitHub repositories.
+Run Python scripts from GitHub repositories by name. You save a repository once, and uvrun starts its scripts with [uv](https://github.com/astral-sh/uv).
+
+> **Looking for `uv run`?** That command is part of uv, you don't need this package for it. uvrun is a small unofficial helper and not made by Astral, the company behind uv.
 
 ## Interactive menu
 

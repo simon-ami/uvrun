@@ -47,7 +47,8 @@ def checked_uv() -> str:
 
 
 @click.command(
-    help="Run Python scripts with inline metadata directly from URLs",
+    help="Run Python scripts from saved GitHub repositories by name.\n\n"
+    "An unofficial helper for uv, not the 'uv run' command.",
     # Options uvrun doesn't know belong to the script.
     context_settings={"ignore_unknown_options": True},
 )
@@ -109,7 +110,10 @@ def cli(
         if script_url:
             run_script(script_url, script_args, uv_args, refresh)
         else:
-            console.print(f"[red]Script {script_name} not found[/red]")
+            raise click.ClickException(
+                f"Script {script_name} not found in your saved repositories. "
+                "To run a local file, use 'uv run' instead of 'uvrun'."
+            )
 
 
 def run_script(

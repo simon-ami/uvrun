@@ -73,6 +73,15 @@ class UVVersionTests(unittest.TestCase):
             ["/test/bin/uv", "run", "https://example.com/script.py", "--help", "--refresh"],
         )
 
+    def test_unknown_script_points_to_uv_run(self):
+        with patch("uvrun.cli.Config") as config, patch("uvrun.cli.subprocess.run") as run:
+            config.return_value.config = {"repos": {}}
+            config.return_value.get_script_url.return_value = None
+            result = CliRunner().invoke(cli, ["local.py"])
+        self.assertEqual(result.exit_code, 1)
+        self.assertIn("use 'uv run' instead", result.output)
+        run.assert_not_called()
+
     def test_script_failure_is_returned_to_the_caller(self):
         result, calls = self.invoke(returncode=7)
         self.assertEqual(result.exit_code, 7)
