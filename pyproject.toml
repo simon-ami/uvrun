@@ -25,8 +25,8 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/simon-ami/uvrun"
-Issues = "https://github.com/simon-ami/uvrun/issues"
+Repository = "https://github.com/simonbenedict/uvrun"
+Issues = "https://github.com/simonbenedict/uvrun/issues"
 
 [project.scripts]
 uvrun = "uvrun.cli:main"
