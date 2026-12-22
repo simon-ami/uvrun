@@ -1,6 +1,6 @@
 [project]
 name = "uvrun"
-version = "0.2.2"
+version = "0.2.3"
 authors = [{name = "Simon Benedict"}]
 description = "Unofficial helper for uv: run Python scripts from saved GitHub repositories by name"
 readme = "README.md"
