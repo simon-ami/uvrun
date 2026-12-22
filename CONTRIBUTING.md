@@ -4,7 +4,7 @@
 
 ```bash
 # Clone and install
-git clone https://github.com/simonb97/uvrun.git
+git clone https://github.com/simon-ami/uvrun.git
 cd uvrun
 pip install -e ".[dev]"
 
